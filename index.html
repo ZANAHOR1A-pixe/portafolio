@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jairo Sánchez León</title>
+<meta name="description" content="Portafolio de Jairo Sánchez León, estudiante de Ingeniería en Sistemas Computacionales en el ITESI: C#, SQL Server, Arduino y desarrollo web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal page told as an expedition, epic and warm
+   IDEA a national park poster series + a climber's logbook: Irapuato (1,724 m) to the summit of the Citlaltépetl (5,636 m)
+   PICTURE layered volcano range at dawn, full bleed; each band ends in a ridge that becomes the next landscape
+   COLOUR dawn indigo to peach, pine forest #12261f, alpine meadow #dbe6d2, glacier lake #0e3a45, sunset ember #e8743b, night #0a1630
+   TYPE Big Shoulders Display (poster lettering) + Figtree
+   LAYOUT laptop: title in the quiet sky at left, volcano right of centre; phone: title on top, scene in the lower 60% */
+:root{color-scheme:dark;--pino:#12261f;--prado:#dbe6d2;--lago:#0e3a45;--brasa:#e8743b;--noche:#0a1630;--crema:#f6efe2;--hielo:#bfe4ee;--tinta:#13241d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--pino);color:var(--crema);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(40px,6vw,64px)}
+h3{font-size:clamp(24px,3vw,30px)}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+.band{position:relative;padding:clamp(40px,6vw,88px) max(5vw,16px) clamp(110px,12vw,170px)}
+.in{max-width:1240px;margin:0 auto;position:relative;z-index:1}
+.ridge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(70px,10vw,150px);display:block;z-index:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);transition:background .3s}
+.nav.solid{background:color-mix(in srgb,var(--noche) 88%,transparent);backdrop-filter:blur(8px)}
+.marca{font:900 26px/1 "Big Shoulders Display",Impact,sans-serif;text-decoration:none;color:var(--crema);flex:none}
+.marca span{color:var(--brasa)}
+.nav nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px;color:var(--crema)}
+.nav nav a:hover,.nav nav a:focus-visible{background:rgba(246,239,226,.14);outline:none}
+.alti{position:fixed;right:max(1.5vw,10px);top:50%;translate:0 -50%;z-index:15;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;width:76px}
+.alti .tubo{width:6px;height:min(44vh,360px);border-radius:3px;background:rgba(246,239,226,.22);position:relative;overflow:hidden}
+.alti .tubo i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(var(--hielo),var(--brasa));border-radius:3px}
+.alti .lect{font:800 19px/1 "Big Shoulders Display",Impact,sans-serif;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.5);order:2;text-align:center}
+.alti .lect small{display:block;font:500 13px/1.2 Figtree,sans-serif;margin-top:4px;opacity:.85;white-space:normal;width:76px}
+@media (min-width:901px){.alti .lect{background:rgba(10,22,48,.72);padding:8px 6px;border-radius:10px;width:84px}.alti .lect small{width:auto}}
+@media (min-width:901px){.band,.hero,.pie{padding-right:max(5vw,104px)}}
+@media (max-width:900px){.alti .lect small{width:auto}.alti{width:auto;top:auto;bottom:14px;right:14px;translate:none;background:color-mix(in srgb,var(--noche) 82%,transparent);padding:8px 12px;border-radius:12px}.alti .tubo{display:none}.alti .lect{font-size:18px}}
+@media (max-width:600px){.nav{flex-wrap:wrap;gap:4px 12px}.nav nav{margin-left:0;width:100%}}
+</style>
+<header class="nav" id="nav">
+  <a class="marca" href="#inicio" aria-label="Inicio">J<span>S</span>L</a>
+  <nav aria-label="Secciones"><a href="#bitacora">Bitácora</a><a href="#ruta">La ruta</a><a href="#expediciones">Expediciones</a><a href="#equipo">Equipo</a><a href="#sellos">Sellos</a><a href="#fracasar">Caídas</a><a href="#cumbre">La cumbre</a><a href="#cv" class="nav-cv">Mi CV</a></nav>
+</header>
+<div class="hito" id="hito" role="status" aria-live="polite"></div>
+<div class="alti" aria-hidden="true"><div class="lect"><span id="alt">1,724 m</span><small id="lugar">Irapuato, Gto.</small></div><div class="tubo"><i id="altbar"></i></div></div>
+
+<style>
+.hero{position:relative;min-height:min(100svh,940px);overflow:hidden;background:linear-gradient(180deg,#141d3d 0%,#2c3566 30%,#6b5a86 52%,#c9796a 70%,#f1ad7c 84%,#f7cf9c 100%);padding:clamp(96px,14vh,150px) max(5vw,16px) 0}
+.hero .in{max-width:1240px;z-index:2}
+.hero-txt{max-width:600px;position:relative;z-index:2}
+.hero h1{font-size:clamp(64px,11vw,140px);font-weight:900;line-height:.92;letter-spacing:-.02em;color:var(--crema);text-shadow:0 2px 24px rgba(20,29,61,.35)}
+.hero .sub{font-size:clamp(18px,2vw,21px);font-weight:600;margin:22px 0 10px;color:#fff6ea;text-shadow:0 1px 10px rgba(44,32,70,.5)}
+.hero .lema{font-size:17px;color:#fbefe6;max-width:46ch;text-shadow:0 1px 10px rgba(44,32,70,.55)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;transition:translate .2s,background .2s}
+.btn:hover{translate:0 -2px}
+.btn.lleno{background:var(--crema);color:var(--tinta)}
+.btn.borde{border:2px solid rgba(246,239,226,.7);color:var(--crema)}
+.escena{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.coord{position:absolute;z-index:2;right:max(5vw,16px);bottom:28px;font-weight:600;font-size:14px;color:#cfe0d6;text-align:right}
+@media (max-width:700px){.hero{min-height:0;padding-top:120px;padding-bottom:0}.escena{position:relative;inset:auto;display:block;width:calc(100% + 2*max(5vw,16px));height:clamp(260px,62vw,380px);margin:24px calc(-1*max(5vw,16px)) 0}.coord{display:none}}
+</style>
+<section class="hero" id="inicio">
+  <div class="in"><div class="hero-txt">
+    <h1>Jairo Sánchez León</h1>
+    <p class="sub">Estudiante de Ingeniería en Sistemas Computacionales en el Instituto Tecnológico Superior de Irapuato.</p>
+    <p class="lema">El crecimiento no ocurre de un día para otro, sino con pequeños avances y decisiones constantes. Esta es mi ruta hasta hoy.</p>
+    <div class="btns"><a class="btn lleno" href="#ruta">Ver la ruta</a><a class="btn borde" href="#expediciones">Mis proyectos</a><a class="btn borde" href="#cv" data-abrir-cv>Ver mi CV</a></div>
+  </div></div>
+  <svg class="escena" id="escena" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <p class="coord"><span class="toca">Toca el cielo para pedir un deseo</span><br>Punto de partida: Irapuato, Guanajuato<br>20.67° N, 101.35° O</p>
+</section>
+
+<style>
+#bitacora{background:var(--pino);overflow:hidden}
+.bit{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.bit h2{margin-bottom:22px}
+.bit .lead{font-size:20px;color:#fff6e8}
+.rasgos{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.rasgos li{padding:8px 16px;border-radius:999px;background:rgba(219,230,210,.12);font-weight:600}
+.equipaje{background:#1a3a2f;border-radius:18px;padding:24px}
+.equipaje h3{margin-bottom:16px;color:var(--prado)}
+.equipaje ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.equipaje li{display:flex;align-items:center;gap:10px;font-weight:600}
+.equipaje svg{width:40px;height:40px;flex:none}
+.logros{margin-top:clamp(36px,5vw,56px)}
+.logros h3{margin-bottom:18px;color:var(--prado)}
+.picos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.picos li{position:relative;padding:62px 0 0}
+.picos li::before{content:"";position:absolute;left:0;top:0;width:66px;height:46px;background:linear-gradient(135deg,var(--prado) 50%,#a8bfa0 50%);clip-path:polygon(0 100%,46% 0,62% 30%,72% 18%,100% 100%)}
+.picos b{display:block;font-size:18px;margin-bottom:4px}
+.picos span{color:#d6dccf}
+@media (max-width:760px){.bit{grid-template-columns:1fr}}
+</style>
+<section class="band" id="bitacora">
+  <div class="in">
+    <div class="bit">
+      <div>
+        <h2>Bitácora del viajero</h2>
+        <p class="lead">Soy una persona que busca superarse y que cree que siempre hay algo nuevo que aprender.</p>
+        <p>Me interesan la tecnología, la programación, el desarrollo de software y las herramientas que convierten un problema real en una solución. Me gusta investigar y entender cómo funcionan las cosas, sobre todo cuando se trata de tecnología.</p>
+        <p>Valoro cumplir mi palabra, porque la confianza y la responsabilidad importan igual en la vida personal que en la profesional. Mi desarrollo no se limita al salón: también es mi forma de trabajar, de resolver problemas y de tratar con las personas.</p>
+        <ul class="rasgos"><li>Curioso</li><li>Perseverante</li><li>Cumplo mi palabra</li><li>Con ganas de salir adelante</li></ul>
+      </div>
+      <div class="equipaje">
+        <h3>Lo que llevo en la mochila</h3>
+        <ul>
+          <li><svg viewBox="0 0 40 40"><rect x="6" y="9" width="28" height="22" rx="3" fill="#dbe6d2"/><rect x="9" y="12" width="22" height="14" rx="1" fill="#12261f"/><path d="M13 22l4-4-4-4M19 23h7" stroke="#e8743b" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>Tecnología</li>
+          <li><svg viewBox="0 0 40 40"><path d="M15 29V10l16-4v19" stroke="#dbe6d2" stroke-width="2.6" fill="none"/><ellipse cx="11.5" cy="29" rx="5" ry="4" fill="#e8743b"/><ellipse cx="27.5" cy="25" rx="5" ry="4" fill="#e8743b"/></svg>Música</li>
+          <li><svg viewBox="0 0 40 40"><path d="M8 9h24L20 22z" fill="#dbe6d2"/><path d="M12 12h16l-8 7z" fill="#e8743b"/><path d="M20 22v10M13 33h14" stroke="#dbe6d2" stroke-width="2.6" stroke-linecap="round"/><circle cx="28" cy="8" r="3" fill="#bfe4ee"/></svg>Coctelería</li>
+          <li><svg viewBox="0 0 40 40"><circle cx="9" cy="27" r="6" stroke="#dbe6d2" stroke-width="2.6" fill="none"/><circle cx="31" cy="27" r="6" stroke="#dbe6d2" stroke-width="2.6" fill="none"/><path d="M9 27l7-9h9l6 9M16 18l-2-5h-4M25 18l3-6h4" stroke="#e8743b" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Motocicletas</li>
+          <li><svg viewBox="0 0 40 40"><rect x="4" y="15" width="5" height="10" rx="1.5" fill="#e8743b"/><rect x="31" y="15" width="5" height="10" rx="1.5" fill="#e8743b"/><rect x="9" y="12" width="4" height="16" rx="1.5" fill="#dbe6d2"/><rect x="27" y="12" width="4" height="16" rx="1.5" fill="#dbe6d2"/><path d="M13 20h14" stroke="#dbe6d2" stroke-width="3"/></svg>Ejercicio</li>
+        </ul>
+      </div>
+    </div>
+    <div class="logros">
+      <h3>Cumbres que ya alcancé</h3>
+      <ul class="picos">
+        <li><b>Ingeniería en Sistemas</b><span>Ingresar y seguir avanzando en la carrera en el ITESI, fruto de esfuerzo y constancia.</span></li>
+        <li><b>Formación militar</b><span>Fui aceptado en una institución de formación militar de nivel medio superior. Me enseñó que puedo aspirar a metas que piden disciplina.</span></li>
+        <li><b>Proyectos propios</b><span>Programas, bases de datos, páginas web y electrónica hechos durante la carrera.</span></li>
+        <li><b>Clientes que regresan</b><span>En coctelería y atención al cliente, hay quienes piden que siga atendiéndolos porque están satisfechos.</span></li>
+      </ul>
+    </div>
+  </div>
+  <svg class="ridge" data-seed="7" data-fill="#dbe6d2" viewBox="0 0 1600 150" preserveAspectRatio="none" aria-hidden="true"></svg>
+</section>
+
+<style>
+#ruta{background:var(--prado);color:var(--tinta)}
+#ruta h2{color:var(--pino)}
+.ruta-intro{font-size:19px;color:#2c4438;margin-top:14px}
+.sendero{position:relative;margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:140px minmax(0,1fr);gap:0}
+.camino{position:relative}
+.camino svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.etapas{list-style:none;margin:0;padding:0}
+.etapa{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr);gap:8px 28px;padding:22px 0;border-top:2px dashed #a9bea2}
+.etapa:first-child{border-top:0}
+.etapa h3{color:var(--pino)}
+.etapa p{margin:0;color:#2c4438}
+.etapa .apr{color:#7a3a17;font-weight:600}
+.etapa .apr::before{content:"Aprendí: ";font-weight:700}
+@media (max-width:760px){.sendero{grid-template-columns:56px minmax(0,1fr)}.etapa{grid-template-columns:1fr;gap:6px}}
+</style>
+<section class="band" id="ruta">
+  <div class="in">
+    <h2>La ruta hasta hoy</h2>
+    <p class="ruta-intro">Cada campamento fue una etapa de mi crecimiento y cada uno me dejó algo para el siguiente tramo.</p>
+    <div class="sendero">
+      <div class="camino" aria-hidden="true"><svg id="sendero"></svg></div>
+      <ol class="etapas" id="etapas">
+        <li class="etapa"><h3>Programación</h3><p>Ejercicios, programas y algoritmos.</p><p class="apr">a pensar con lógica y a resolver problemas.</p></li>
+        <li class="etapa"><h3>Bases de datos</h3><p>Prácticas y proyectos con SQL Server.</p><p class="apr">a organizar, consultar y administrar información.</p></li>
+        <li class="etapa"><h3>Desarrollo web</h3><p>Páginas con HTML y CSS.</p><p class="apr">los fundamentos de las interfaces web.</p></li>
+        <li class="etapa"><h3>Proyectos tecnológicos</h3><p>Prácticas con Arduino, C# y herramientas de visualización.</p><p class="apr">a integrar distintas herramientas en una sola solución.</p></li>
+        <li class="etapa"><h3>Experiencia laboral</h3><p>Atención al cliente y servicio de coctelería.</p><p class="apr">comunicación, responsabilidad y trato con las personas.</p></li>
+        <li class="etapa"><h3>Hoy</h3><p>Sigo mi formación universitaria y me preparo para el mundo laboral.</p><p class="apr">a reconocer mis fortalezas mientras defino mi especialidad.</p></li>
+      </ol>
+    </div>
+  </div>
+  <svg class="ridge" data-seed="21" data-fill="#0e3a45" viewBox="0 0 1600 150" preserveAspectRatio="none" aria-hidden="true"></svg>
+</section>
+
+<style>
+#expediciones{background:var(--lago)}
+.exp-intro{font-size:19px;color:#d4e7ea;margin-top:14px}
+.exps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:clamp(28px,4vw,44px)}
+.exp{background:#0b2f38;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.exp .pic{position:relative;height:190px}
+.exp .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.exp .cuerpo{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.exp h3{color:var(--crema)}
+.exp p{margin:0;color:#cfe2e6;font-size:16px}
+.exp dt{font-weight:700;color:var(--hielo);font-size:15px;margin-top:6px}
+.exp dd{margin:0;color:#cfe2e6;font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:auto 0 0;padding:10px 0 0}
+.tags li{font-size:14px;font-weight:600;padding:4px 11px;border-radius:999px;background:rgba(191,228,238,.14);color:var(--hielo)}
+.otras{margin-top:28px;display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:24px;align-items:start;background:rgba(191,228,238,.08);border-radius:18px;padding:24px}
+.otras ul{margin:0;padding-left:20px;color:#d4e7ea;columns:2;column-gap:32px}
+.otras li{margin-bottom:6px;break-inside:avoid}
+.agua{animation:ola 5s ease-in-out infinite}
+@keyframes ola{50%{translate:-30px 4px}}
+@media (max-width:980px){.exps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.exps{grid-template-columns:1fr}.otras{grid-template-columns:1fr}.otras ul{columns:1}}
+</style>
+<section class="band" id="expediciones">
+  <div class="in">
+    <h2>Expediciones</h2>
+    <p class="exp-intro">Los proyectos que más me enseñaron. Me gusta cuando un proyecto pasa de ser una idea a algo que de verdad funciona.</p>
+    <div class="exps">
+      <article class="exp">
+        <div class="pic"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <rect width="400" height="190" fill="#1b2a52"/><circle cx="320" cy="44" r="18" fill="#f6efe2"/><circle cx="328" cy="38" r="16" fill="#1b2a52"/>
+          <path d="M0 120 L60 90 120 112 190 80 260 106 330 84 400 104 V190 H0z" fill="#263a6a"/>
+          <g id="casas"></g>
+          <rect y="168" width="400" height="22" fill="#0b2f38"/>
+        </svg></div>
+        <div class="cuerpo"><p class="pista">Toca el pueblo para lanzar una alerta vecinal.</p><h3>App de seguridad vecinal</h3>
+          <p>Propuesta de aplicación móvil para prevenir incidentes en una comunidad y responder rápido cuando ocurren.</p>
+          <dl><dt>Qué aprendí</dt><dd>A identificar un problema real antes de proponer la tecnología, y a planear un proyecto con objetivos claros.</dd></dl>
+          <ul class="tags"><li>Análisis de problemas</li><li>Trabajo en equipo</li><li>Investigación</li><li>Documentación</li></ul></div>
+      </article>
+      <article class="exp">
+        <div class="pic"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs><clipPath id="tq"><rect x="150" y="40" width="100" height="120" rx="10"/></clipPath><linearGradient id="cielo2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7d8c"/><stop offset="1" stop-color="#9fd1d8"/></linearGradient></defs>
+          <rect width="400" height="190" fill="url(#cielo2)"/>
+          <path d="M0 150 L70 110 130 140 210 100 290 132 360 104 400 120 V190 H0z" fill="#2c6b62"/>
+          <rect x="150" y="40" width="100" height="120" rx="10" fill="#dfeef0"/>
+          <g clip-path="url(#tq)"><path id="aguaTq" class="agua" d="M120 100 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 V170 H120z" fill="#2a8fb0"/></g>
+          <rect x="150" y="40" width="100" height="120" rx="10" fill="none" stroke="#0b2f38" stroke-width="5"/>
+          <path d="M256 60h26v44" stroke="#f6efe2" stroke-width="4" fill="none"/><text id="nivel" x="200" y="30" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="15" fill="#0b2f38">Nivel 58%</text>
+          <rect x="268" y="104" width="62" height="40" rx="4" fill="#1f6fa3"/><rect x="276" y="112" width="18" height="10" fill="#0b2f38"/>
+          <g fill="#f6efe2"><rect x="300" y="112" width="4" height="4"/><rect x="308" y="112" width="4" height="4"/><rect x="316" y="112" width="4" height="4"/><rect x="300" y="132" width="24" height="4"/></g>
+          <rect y="168" width="400" height="22" fill="#0b2f38"/>
+        </svg></div>
+        <div class="cuerpo"><p class="pista">Mueve el cursor o el dedo sobre el tanque para cambiar el nivel (simulación).</p><h3>Monitoreo de un tanque con Arduino y C#</h3>
+          <p>Proyecto académico que comunica un Arduino con una aplicación en C# para mostrar en una interfaz la información del tanque.</p>
+          <dl><dt>Qué aprendí</dt><dd>Cómo se integran hardware y software en una sola solución; reforcé programación y visualización de datos.</dd></dl>
+          <ul class="tags"><li>C#</li><li>Arduino</li><li>Visual Studio</li><li>Hardware + software</li></ul></div>
+      </article>
+      <article class="exp">
+        <div class="pic"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <rect width="400" height="190" fill="#f1b27c"/><circle cx="90" cy="54" r="22" fill="#fbe3bf"/>
+          <path d="M0 60 L90 72 150 64 150 190 H0z" fill="#b5553a"/><path class="estrato" d="M0 96 L150 104 150 130 0 124z" fill="#8f3d2c"/><path class="estrato" d="M0 146 L150 152 150 190 0 190z" fill="#6e2f26"/>
+          <path d="M400 56 L300 70 250 66 250 190 H400z" fill="#c4643f"/><path class="estrato" d="M400 92 L250 102 250 128 400 120z" fill="#99452f"/><path class="estrato" d="M400 142 L250 150 250 190 400 190z" fill="#6e2f26"/>
+          <path d="M150 190 Q200 150 250 190z" fill="#2a8fb0"/>
+          <g class="etiquetas" font-family="Figtree,sans-serif" font-weight="700" font-size="13" fill="#fff6e8"><text x="14" y="90">hospitales</text><text x="14" y="142">bancos</text><text x="300" y="88">pizzerías</text></g>
+        </svg></div>
+        <div class="cuerpo"><p class="pista">Pasa el cursor para separar las capas de datos.</p><h3>Bases de datos en SQL Server</h3>
+          <p>Prácticas y proyectos con bases de datos de hospitales, bancos y pizzerías: tablas, relaciones y consultas, capa por capa.</p>
+          <dl><dt>Qué aprendí</dt><dd>A crear la estructura de una base de datos, relacionar tablas y consultar la información para administrarla.</dd></dl>
+          <ul class="tags"><li>SQL Server</li><li>Consultas SQL</li><li>Modelado de datos</li><li>Análisis de sistemas</li></ul></div>
+      </article>
+    </div>
+    <div class="otras">
+      <h3>Otras exploraciones</h3>
+      <ul>
+        <li>Programas de ordenamiento y algoritmos recursivos con SWI-Prolog.</li>
+        <li>Algoritmos genéticos y representación de cromosomas.</li>
+        <li>Páginas web con HTML y CSS.</li>
+        <li>Redes y subnetting con Cisco Packet Tracer.</li>
+        <li>Programas en C# con Windows Forms.</li>
+        <li>Gráficas de datos con LiveCharts.</li>
+      </ul>
+    </div>
+  </div>
+  <svg class="ridge" data-seed="44" data-fill="#0a1630" viewBox="0 0 1600 150" preserveAspectRatio="none" aria-hidden="true"></svg>
+</section>
+
+<style>
+#equipo{background:var(--noche)}
+.eq-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.eq-intro{color:#c9d3e6;font-size:19px;margin-top:14px}
+.gear{list-style:none;margin:0;padding:0;border-top:1px solid #24345a}
+.gear li{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid #24345a}
+.gear b{color:var(--hielo)}
+.gear span{color:#dfe5f1}
+.cielo{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.fig{position:relative;min-height:360px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.estrellas{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:4px}
+.estrellas li{padding:10px 14px;border-radius:12px;cursor:default;transition:background .2s}
+.estrellas li.on,.estrellas li:hover,.estrellas li:focus-visible{background:rgba(191,228,238,.12);outline:none}
+.estrellas b{display:block;color:var(--crema)}
+.estrellas span{color:#b9c4da;font-size:15px}
+@media (max-width:820px){.eq-top,.cielo{grid-template-columns:1fr}.fig{min-height:280px}}
+@media (max-width:480px){.gear li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="equipo">
+  <div class="in">
+    <div class="eq-top">
+      <div><h2>Equipo de expedición</h2><p class="eq-intro">Las herramientas que cargo para cada terreno. Las aprendí en clase y también por mi cuenta, buscando ejemplos y practicando.</p></div>
+      <ul class="gear">
+        <li><b>Programación</b><span>C#, SWI-Prolog y fundamentos de algoritmos</span></li>
+        <li><b>Desarrollo web</b><span>HTML5, CSS3 y diseño básico de interfaces</span></li>
+        <li><b>Bases de datos</b><span>SQL Server: consultas, creación y administración</span></li>
+        <li><b>Aplicaciones</b><span>Visual Studio y Windows Forms</span></li>
+        <li><b>Redes</b><span>Direccionamiento IPv4, subnetting y Cisco Packet Tracer</span></li>
+        <li><b>Electrónica</b><span>Arduino, Proteus y comunicación entre dispositivos</span></li>
+        <li><b>Visualización</b><span>LiveCharts para representar información</span></li>
+        <li><b>Sistemas</b><span>Análisis de problemas, lógica y documentación de proyectos</span></li>
+        <li><b>Herramientas</b><span>Visual Studio, SQL Server Management Studio y SWI-Prolog</span></li>
+      </ul>
+    </div>
+    <div class="cielo">
+      <div class="fig"><svg id="constelacion" aria-hidden="true"></svg></div>
+      <div>
+        <h3>Lo que me orienta de noche</h3>
+        <p style="color:#c9d3e6">Mis habilidades blandas son mi constelación: pasa el cursor por cada una para ver su estrella.</p>
+        <ul class="estrellas" id="estrellas">
+          <li tabindex="0"><b>Liderazgo</b><span>Tomo la iniciativa en proyectos escolares y busco soluciones cuando hay que avanzar.</span></li>
+          <li tabindex="0"><b>Trabajo en equipo</b><span>Comparto tareas e ideas con mis compañeros para llegar a un resultado.</span></li>
+          <li tabindex="0"><b>Comunicación</b><span>La coctelería me enseñó a hablar con todo tipo de personas y entender lo que necesitan.</span></li>
+          <li tabindex="0"><b>Resolución de problemas</b><span>Identifico el error, analizo opciones y corrijo hasta que el programa funciona.</span></li>
+          <li tabindex="0"><b>Creatividad</b><span>Propongo ideas para proyectos tecnológicos y diseños de páginas web.</span></li>
+          <li tabindex="0"><b>Adaptabilidad</b><span>He aprendido distintos lenguajes, programas y formas de trabajar en la carrera.</span></li>
+          <li tabindex="0"><b>Responsabilidad</b><span>Cumplo mi palabra y respondo por los compromisos que acepto.</span></li>
+          <li tabindex="0"><b>Pensamiento crítico</b><span>Comparo opciones antes de elegir una solución en programas y bases de datos.</span></li>
+          <li tabindex="0"><b>Organización</b><span>Reparto mi tiempo entre la escuela, los proyectos y mis responsabilidades.</span></li>
+          <li tabindex="0"><b>Aprendizaje autónomo</b><span>Investigo por mi cuenta: programación, desarrollo web y hasta mantenimiento de motocicletas.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <svg class="ridge" data-seed="63" data-fill="#e3eef0" viewBox="0 0 1600 150" preserveAspectRatio="none" aria-hidden="true"></svg>
+</section>
+
+<style>
+#sellos{background:#e3eef0;color:#0f2a33}
+#sellos h2{color:#0f2a33}
+.sellos-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.sellos-intro{font-size:19px;color:#2b4a54;margin:14px 0 0}
+.sumas{display:flex;gap:36px;justify-content:flex-end;flex-wrap:wrap}
+.sumas b{display:block;font:900 clamp(44px,6vw,64px)/1 "Big Shoulders Display",Impact,sans-serif;color:#0f2a33}
+.sumas span{color:#2b4a54;font-weight:600}
+.pasaporte{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;border-radius:22px;background:#f4f8f8;box-shadow:inset 0 0 0 1px #c9dbdf,0 30px 60px -40px rgba(15,42,51,.6);background-image:repeating-linear-gradient(0deg,transparent 0 31px,#dde9ec 31px 32px)}
+.sello{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px 14px;border:0;background:none;color:#0f2a33;font:inherit;text-align:center;cursor:pointer;border-radius:16px;position:relative;transition:background .25s}
+.sello:hover,.sello:focus-visible{background:rgba(15,42,51,.05);outline:none}
+.sello:focus-visible{box-shadow:0 0 0 3px #e8743b}
+.tampon{width:min(100%,190px);aspect-ratio:1;color:var(--tinta);rotate:var(--giro);transition:rotate .35s cubic-bezier(.3,1.5,.5,1),scale .35s cubic-bezier(.3,1.5,.5,1);opacity:.9;mix-blend-mode:multiply}
+.sello:hover .tampon,.sello:focus-visible .tampon{rotate:0deg;scale:1.06}
+.s-nombre{font-weight:700;font-size:17px;line-height:1.25}
+.s-dato{font-size:14px;color:#2b4a54;white-space:nowrap}
+.s-mini{display:none}
+.sello.estampa .tampon{animation:estampa .6s cubic-bezier(.2,.8,.3,1.2) both;animation-delay:var(--retraso,0s)}
+@keyframes estampa{0%{opacity:0;scale:2.2;rotate:calc(var(--giro) - 18deg)}60%{opacity:.95;scale:.94}100%{opacity:.9;scale:1;rotate:var(--giro)}}
+.pasaporte.golpe{animation:golpe .35s ease-out}
+@keyframes golpe{30%{translate:0 3px}}
+.cd-acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#visor{border:0;padding:0;border-radius:20px;width:min(980px,94vw);max-height:92vh;background:#f4f8f8;color:#0f2a33}
+#visor::backdrop{background:rgba(6,13,29,.72)}
+#visor .vi{padding:clamp(18px,3vw,28px);overflow:auto;max-height:92vh}
+#visor h3{color:#0f2a33}
+#visor .meta{color:#2b4a54;margin:6px 0 14px}
+#visor img{display:block;width:100%;height:auto;max-height:calc(92vh - 230px);object-fit:contain;border-radius:10px;border:1px solid #c9dbdf;background:#fff}
+#visor .btn.borde{border-color:#0f2a33;color:#0f2a33;background:none;font:inherit;font-weight:700;cursor:pointer}
+#visor .btn.lleno{background:#0f2a33;color:#f4f8f8}
+#visor[open]{animation:abre .45s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes abre{from{opacity:0;scale:.86;translate:0 20px}}
+.vista{position:fixed;z-index:40;pointer-events:none;width:min(440px,40vw);padding:6px;border-radius:12px;background:#fff;box-shadow:0 40px 70px -24px rgba(6,13,29,.6);opacity:0;scale:.85;transition:opacity .2s,scale .3s cubic-bezier(.3,1.4,.5,1)}
+.vista.on{opacity:1;scale:1}
+.vista img{display:block;width:100%;height:auto;border-radius:7px}
+.vista span{display:block;text-align:center;font-size:13px;font-weight:600;color:#2b4a54;padding:6px 0 2px}
+@media (max-width:900px){.pasaporte{grid-template-columns:repeat(2,minmax(0,1fr))}.sellos-top{grid-template-columns:1fr}.sumas{justify-content:flex-start}}
+@media (max-width:420px){.s-dato{white-space:normal}}
+</style>
+<section class="band" id="sellos">
+  <div class="in">
+    <div class="sellos-top">
+      <div><h2>Sellos en mi pasaporte</h2>
+        <p class="sellos-intro">Cursos que terminé en Capacítate para el empleo, de la Fundación Carlos Slim. Pasa el cursor por un sello para ver el certificado y tócalo para abrirlo en grande.</p></div>
+      <div class="sumas"><div><b data-cuenta="4">4</b><span>cursos aprobados</span></div><div><b data-cuenta="119">119</b><span>horas de formación</span></div></div>
+    </div>
+    <ul class="pasaporte" id="pasaporte">
+        <li><button type="button" class="sello" style="--tinta:#1f7a8c;--giro:-6deg" data-img="certificados/facilitador-asume.webp" data-pdf="certificados/facilitador-asume.pdf" data-ver="https://aprende.org/verifica/c698099e-1dfb-407a-b0b6-47d320d4c9a8/a4f5d01d-5ec3-42ae-83ef-7a2e52c32234" data-titulo="Facilitador ASUME" data-meta="54 horas · calificación 10 · diciembre de 2025" aria-haspopup="dialog">
+          <svg class="tampon" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="arc-facilitador-asume" d="M30 100 a70 70 0 1 1 140 0"/><path id="arcb-facilitador-asume" d="M36 100 a64 64 0 0 0 128 0"/></defs>
+            <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="50" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/>
+            <text font-family="Figtree,sans-serif" font-weight="700" font-size="11" letter-spacing="1.2" fill="currentColor"><textPath href="#arc-facilitador-asume" startOffset="50%" text-anchor="middle">CAPACÍTATE PARA EL EMPLEO</textPath></text>
+            <text font-family="Figtree,sans-serif" font-weight="700" font-size="12" letter-spacing="3" fill="currentColor"><textPath href="#arcb-facilitador-asume" startOffset="50%" text-anchor="middle">DIC · 2025</textPath></text>
+            <text x="100" y="104" text-anchor="middle" font-family="'Big Shoulders Display',Impact,sans-serif" font-weight="900" font-size="44" fill="currentColor">54 h</text>
+            <text x="100" y="128" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="13" fill="currentColor">calif. 10</text>
+            <g class="desgaste"></g></svg>
+          <span class="s-nombre">Facilitador ASUME</span><span class="s-dato">54 horas · calificación 10</span>
+          <span class="s-mini" aria-hidden="true"><img src="certificados/facilitador-asume-mini.webp" alt="" width="360" height="278" loading="lazy" decoding="async"></span>
+        </button></li>
+        <li><button type="button" class="sello" style="--tinta:#2e7d4f;--giro:5deg" data-img="certificados/constructor-de-paz.webp" data-pdf="certificados/constructor-de-paz.pdf" data-ver="https://aprende.org/verifica/c698099e-1dfb-407a-b0b6-47d320d4c9a8/80317208-6f20-433d-b176-8876befeee7f" data-titulo="Constructor de paz" data-meta="27 horas · calificación 8.5 · diciembre de 2025" aria-haspopup="dialog">
+          <svg class="tampon" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="arc-constructor-de-paz" d="M30 100 a70 70 0 1 1 140 0"/><path id="arcb-constructor-de-paz" d="M36 100 a64 64 0 0 0 128 0"/></defs>
+            <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="50" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/>
+            <text font-family="Figtree,sans-serif" font-weight="700" font-size="11" letter-spacing="1.2" fill="currentColor"><textPath href="#arc-constructor-de-paz" startOffset="50%" text-anchor="middle">CAPACÍTATE PARA EL EMPLEO</textPath></text>
+            <text font-family="Figtree,sans-serif" font-weight="700" font-size="12" letter-spacing="3" fill="currentColor"><textPath href="#arcb-constructor-de-paz" startOffset="50%" text-anchor="middle">DIC · 2025</textPath></text>
+            <text x="100" y="104" text-anchor="middle" font-family="'Big Shoulders Display',Impact,sans-serif" font-weight="900" font-size="44" fill="currentColor">27 h</text>
+            <text x="100" y="128" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="13" fill="currentColor">calif. 8.5</text>
+            <g class="desgaste"></g></svg>
+          <span class="s-nombre">Constructor de paz</span><span class="s-dato">27 horas · calificación 8.5</span>
+          <span class="s-mini" aria-hidden="true"><img src="certificados/constructor-de-paz-mini.webp" alt="" width="360" height="278" loading="lazy" decoding="async"></span>
+        </button></li>
+        <li><button type="button" class="sello" style="--tinta:#b3261e;--giro:-3deg" data-img="certificados/yo-prevengo-la-violencia.webp" data-pdf="certificados/yo-prevengo-la-violencia.pdf" data-ver="https://aprende.org/verifica/c698099e-1dfb-407a-b0b6-47d320d4c9a8/6c80608b-6953-4fd7-8787-51867af9297f" data-titulo="Yo prevengo la violencia" data-meta="20 horas · calificación 9 · diciembre de 2025" aria-haspopup="dialog">
+          <svg class="tampon" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="arc-yo-prevengo-la-violencia" d="M30 100 a70 70 0 1 1 140 0"/><path id="arcb-yo-prevengo-la-violencia" d="M36 100 a64 64 0 0 0 128 0"/></defs>
+            <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="50" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/>
+            <text font-family="Figtree,sans-serif" font-weight="700" font-size="11" letter-spacing="1.2" fill="currentColor"><textPath href="#arc-yo-prevengo-la-violencia" startOffset="50%" text-anchor="middle">CAPACÍTATE PARA EL EMPLEO</textPath></text>
+            <text font-family="Figtree,sans-serif" font-weight="700" font-size="12" letter-spacing="3" fill="currentColor"><textPath href="#arcb-yo-prevengo-la-violencia" startOffset="50%" text-anchor="middle">DIC · 2025</textPath></text>
+            <text x="100" y="104" text-anchor="middle" font-family="'Big Shoulders Display',Impact,sans-serif" font-weight="900" font-size="44" fill="currentColor">20 h</text>
+            <text x="100" y="128" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="13" fill="currentColor">calif. 9</text>
+            <g class="desgaste"></g></svg>
+          <span class="s-nombre">Yo prevengo la violencia</span><span class="s-dato">20 horas · calificación 9</span>
+          <span class="s-mini" aria-hidden="true"><img src="certificados/yo-prevengo-la-violencia-mini.webp" alt="" width="360" height="278" loading="lazy" decoding="async"></span>
+        </button></li>
+        <li><button type="button" class="sello" style="--tinta:#2a4d9b;--giro:7deg" data-img="certificados/constructor-de-paz-digital.webp" data-pdf="certificados/constructor-de-paz-digital.pdf" data-ver="https://aprende.org/verifica/c698099e-1dfb-407a-b0b6-47d320d4c9a8/69e41112-e2bb-4ba3-a1c5-ea75286d8c7f" data-titulo="Constructor de paz digital" data-meta="18 horas · calificación 8 · diciembre de 2025" aria-haspopup="dialog">
+          <svg class="tampon" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="arc-constructor-de-paz-digital" d="M30 100 a70 70 0 1 1 140 0"/><path id="arcb-constructor-de-paz-digital" d="M36 100 a64 64 0 0 0 128 0"/></defs>
+            <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="50" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/>
+            <text font-family="Figtree,sans-serif" font-weight="700" font-size="11" letter-spacing="1.2" fill="currentColor"><textPath href="#arc-constructor-de-paz-digital" startOffset="50%" text-anchor="middle">CAPACÍTATE PARA EL EMPLEO</textPath></text>
+            <text font-family="Figtree,sans-serif" font-weight="700" font-size="12" letter-spacing="3" fill="currentColor"><textPath href="#arcb-constructor-de-paz-digital" startOffset="50%" text-anchor="middle">DIC · 2025</textPath></text>
+            <text x="100" y="104" text-anchor="middle" font-family="'Big Shoulders Display',Impact,sans-serif" font-weight="900" font-size="44" fill="currentColor">18 h</text>
+            <text x="100" y="128" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="13" fill="currentColor">calif. 8</text>
+            <g class="desgaste"></g></svg>
+          <span class="s-nombre">Constructor de paz digital</span><span class="s-dato">18 horas · calificación 8</span>
+          <span class="s-mini" aria-hidden="true"><img src="certificados/constructor-de-paz-digital-mini.webp" alt="" width="360" height="278" loading="lazy" decoding="async"></span>
+        </button></li>
+    </ul>
+  </div>
+  <svg class="ridge" data-seed="63" data-fill="#7a2e4f" viewBox="0 0 1600 150" preserveAspectRatio="none" aria-hidden="true"></svg>
+</section>
+
+<dialog id="visor" aria-labelledby="vt"><div class="vi">
+  <h3 id="vt"></h3><p class="meta" id="vm"></p>
+  <img id="vimg" alt="" decoding="async">
+  <div class="cd-acc"><a class="btn lleno" id="vver" target="_blank" rel="noopener">Verificar en aprende.org</a><a class="btn borde" id="vpdf" target="_blank" rel="noopener">Abrir PDF</a><button class="btn borde" type="button" id="vcerrar">Cerrar</button></div>
+</div></dialog>
+
+<style>
+#fracasar{background:linear-gradient(180deg,#7a2e4f 0%,#b8473f 55%,#e8743b 100%)}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.fr h2{font-size:clamp(52px,9vw,110px);font-weight:900;line-height:.92}
+.cita{font:700 clamp(22px,2.6vw,28px)/1.3 Figtree,sans-serif;margin:24px 0 0;max-width:30ch;color:#fff3e4}
+.retos{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.retos li{background:rgba(42,10,24,.32);border-radius:16px;padding:20px 22px}
+.retos b{display:block;font-size:19px;margin-bottom:6px}
+.retos span{color:#ffe6d6}
+.fuerzas{margin-top:clamp(32px,5vw,56px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fuerzas div{border-top:3px solid #fff3e4;padding-top:14px}
+.fuerzas h3{margin-bottom:6px}
+.fuerzas p{color:#ffe6d6;font-size:16px;margin:0}
+.mejorar{margin-top:28px;font-size:17px;color:#fff3e4}
+@media (max-width:820px){.fr{grid-template-columns:1fr}.fuerzas{grid-template-columns:1fr}}
+</style>
+<section class="band" id="fracasar">
+  <div class="in">
+    <div class="fr">
+      <div>
+        <h2>Adicto a fracasar</h2>
+        <p class="cita">Un programa que no funciona no significa que sea imposible, sino que todavía hay algo que mejorar.</p>
+        <p style="margin-top:18px;color:#ffe6d6">Así titulé mi historia. Las cosas no siempre salen como uno espera, y en cada caída aprendí a tener paciencia, a reconocer lo que no sé y a convertirlo en algo que investigar.</p>
+      </div>
+      <ul class="retos">
+        <li><b>Temas técnicos difíciles</b><span>No me quedé solo con lo visto en clase: busqué ejemplos, hice ejercicios y pedí orientación hasta entenderlos.</span></li>
+        <li><b>Equilibrar escuela, intereses y trabajo</b><span>Aprendí a organizarme y a poner prioridades para seguir avanzando.</span></li>
+        <li><b>Elegir el camino</b><span>Me interesan varias áreas de la ingeniería, así que sigo explorando y ganando experiencia antes de decidir.</span></li>
+      </ul>
+    </div>
+    <div class="fuerzas">
+      <div><h3>Perseverancia</h3><p>Cuando tengo un objetivo busco cómo conseguirlo, aunque se complique.</p></div>
+      <div><h3>Aprendizaje autónomo</h3><p>No me quedo con lo de la clase: investigo y practico por mi cuenta.</p></div>
+      <div><h3>Responsabilidad</h3><p>La confianza se construye con acciones, por eso cumplo lo que acepto.</p></div>
+    </div>
+    <p class="mejorar"><b>Siguiente entrenamiento:</b> programar aplicaciones más completas, mejorar mi inglés, organizar mejor mi tiempo y presentar mis proyectos de forma profesional.</p>
+  </div>
+  <svg class="ridge" data-seed="88" data-fill="#0a1630" viewBox="0 0 1600 150" preserveAspectRatio="none" aria-hidden="true"></svg>
+</section>
+
+<style>
+#cumbre{background:var(--noche);padding-bottom:0;overflow:hidden}
+.cima{z-index:1}
+.etapa.llegue h3{color:#7a3a17}
+.cu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.cu p{color:#d3dbea}
+.cu .lead{font-size:20px;color:var(--crema)}
+.areas{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:6px 0 18px;padding:0}
+.areas li{padding:8px 16px;border-radius:999px;border:2px solid #3b4f80;font-weight:600}
+.cima{position:relative;height:clamp(220px,30vw,360px);margin-top:clamp(24px,4vw,40px)}
+.cima svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:820px){.cu{grid-template-columns:1fr}}
+</style>
+<section class="band" id="cumbre">
+  <canvas id="nieve" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="cu">
+      <div>
+        <h2>La próxima cumbre</h2>
+        <p class="lead" style="margin-top:20px">En cinco años quiero ser un ingeniero en sistemas con experiencia, con conocimientos sólidos en desarrollo de software y capaz de participar en proyectos importantes.</p>
+        <p>Quiero un portafolio que demuestre lo que puedo construir, experiencia trabajando en equipo, un mejor inglés y proyectos propios. Sobre todo, ser una persona independiente, preparada y segura de sus capacidades, sin perder las ganas de aprender.</p>
+      </div>
+      <div>
+        <h3>Hacia dónde camino</h3>
+        <ul class="areas"><li>Desarrollo de software</li><li>Aplicaciones que resuelvan necesidades reales</li><li>Redes y administración de sistemas</li></ul>
+        <p>Ante una empresa destacaría mis proyectos con C#, SQL Server y Arduino, y mi experiencia en atención al cliente: combinar lo técnico con el trato a las personas es una ventaja.</p>
+        <p>Mi objetivo no es solo terminar una carrera, sino crear soluciones, aprovechar oportunidades y construir un futuro del que pueda sentirme orgulloso.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cima"><svg id="cima" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></div>
+</section>
+
+<style>
+#cv{background:#060d1d;color:var(--crema);padding:clamp(48px,7vw,96px) max(5vw,16px);overflow:hidden;position:relative}
+#cv::before{content:"";position:absolute;inset:0;opacity:.13;pointer-events:none;background:repeating-radial-gradient(circle at 78% 40%,transparent 0 22px,#bfe4ee 22px 23px),repeating-radial-gradient(circle at 12% 90%,transparent 0 30px,#bfe4ee 30px 31px)}
+.cv-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.cv-g p{color:#cfd8e8}
+.cv-g .lead{font-size:20px;color:var(--crema);margin-top:18px}
+.cv-lista{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.cv-lista li{padding:6px 14px;border-radius:999px;background:rgba(191,228,238,.1);font-weight:600;font-size:15px}
+.cv-btns{display:flex;flex-wrap:wrap;gap:12px}
+.cv-btns button.btn{font:inherit;font-weight:700;border:0;cursor:pointer}
+.cv-nota{font-size:14px;margin-top:14px;color:#8fa0bd}
+.mapa{position:relative;height:clamp(340px,42vw,500px);perspective:1400px;cursor:pointer;border:0;background:none;padding:0;width:100%}
+.mapa .hoja{position:absolute;top:0;width:min(62%,330px);aspect-ratio:17/22;border-radius:6px;background:#fff center/cover no-repeat;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transition:transform .7s cubic-bezier(.2,.9,.3,1.15)}
+.mapa .h1{left:6%;z-index:2;background-image:url(cv/cv-pagina-1.webp);transform:rotate(-4deg)}
+.mapa .h2{right:6%;top:8%;z-index:1;background-image:url(cv/cv-pagina-2.webp);transform:rotate(5deg)}
+.mapa:hover .h1,.mapa:focus-visible .h1{transform:rotate(-8deg) translate(-12px,-10px) scale(1.03)}
+.mapa:hover .h2,.mapa:focus-visible .h2{transform:rotate(9deg) translate(14px,6px)}
+.mapa:focus-visible{outline:3px solid var(--brasa);outline-offset:6px;border-radius:12px}
+.mapa .sellito{position:absolute;z-index:3;left:calc(6% + min(62%,330px) - 56px);bottom:8%;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;text-align:center;font:800 15px/1.1 "Big Shoulders Display",Impact,sans-serif;color:var(--brasa);border:3px solid var(--brasa);background:rgba(6,13,29,.85);rotate:-12deg}
+.mapa.plegado .h1{transform:rotateY(80deg) rotate(-4deg)}
+.mapa.plegado .h2{transform:rotateY(-80deg) rotate(5deg)}
+#visorcv{border:0;padding:0;border-radius:18px;width:min(900px,96vw);height:min(94vh,1100px);background:#1a2233;color:var(--crema);overflow:hidden}
+#visorcv::backdrop{background:rgba(3,7,16,.8)}
+#visorcv[open]{display:flex;flex-direction:column;animation:abre .45s cubic-bezier(.2,.9,.3,1.1)}
+.vc-barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 16px;background:#0a1630}
+.vc-barra h3{font-size:24px;margin-right:auto}
+.vc-barra button,.vc-barra a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid rgba(246,239,226,.35);background:none;color:var(--crema);font:700 15px Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.vc-barra button:hover,.vc-barra a:hover{border-color:var(--crema)}
+.vc-barra .descarga{background:var(--brasa);border-color:var(--brasa);color:#1a0d06}
+.vc-pag{font-weight:600;font-size:14px;color:#aab6cf;white-space:nowrap}
+.vc-hojas{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;align-items:center;gap:20px;background:#2a3346}
+.vc-hojas img{display:block;width:calc(100% * var(--zoom,1));max-width:none;height:auto;border-radius:4px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);background:#fff}
+@media (min-width:700px){.vc-hojas img{width:calc(760px * var(--zoom,1))}}
+.nav nav a.nav-cv{background:var(--brasa);color:#1a0d06}
+.nav nav a.nav-cv:hover{background:#f39a66}
+@media (max-width:820px){.cv-g{grid-template-columns:1fr}.mapa{height:clamp(320px,90vw,440px)}}
+</style>
+<section id="cv">
+  <div class="in cv-g">
+    <div>
+      <h2>Mi mapa de ruta</h2>
+      <p class="lead">Mi currículum en formato Harvard, para llevarlo a donde vaya.</p>
+      <p>En dos páginas: perfil profesional, educación en el ITESI, proyectos destacados, experiencia en atención al cliente y habilidades técnicas.</p>
+      <ul class="cv-lista"><li>C#</li><li>SQL Server</li><li>Arduino</li><li>HTML y CSS</li><li>Redes</li></ul>
+      <div class="cv-btns"><button type="button" class="btn lleno" data-abrir-cv>Ver CV</button><a class="btn borde" href="cv/CV-Jairo-Sanchez-Leon.pdf" download="CV-Jairo-Sanchez-Leon.pdf" target="_blank" rel="noopener">Descargar PDF</a></div>
+      <p class="cv-nota">PDF de 2 páginas, 160 KB.</p>
+    </div>
+    <button type="button" class="mapa" id="mapa" data-abrir-cv aria-label="Abrir el CV de Jairo Sánchez León">
+      <span class="hoja h2" aria-hidden="true"></span><span class="hoja h1" aria-hidden="true"></span>
+      <span class="sellito" aria-hidden="true">CV<br>2 págs.</span>
+    </button>
+  </div>
+</section>
+
+<dialog id="visorcv" aria-labelledby="vct">
+  <div class="vc-barra">
+    <h3 id="vct">CV de Jairo Sánchez León</h3>
+    <span class="vc-pag" id="vcpag">Página 1 de 2</span>
+    <button type="button" id="vcmenos" aria-label="Alejar">−</button><button type="button" id="vcmas" aria-label="Acercar">+</button>
+    <a class="descarga" href="cv/CV-Jairo-Sanchez-Leon.pdf" download="CV-Jairo-Sanchez-Leon.pdf" target="_blank" rel="noopener">Descargar PDF</a>
+    <button type="button" id="vccerrar">Cerrar</button>
+  </div>
+  <div class="vc-hojas" id="vchojas">
+    <img src="cv/cv-pagina-1.webp" alt="CV de Jairo Sánchez León, página 1: perfil profesional, educación, proyectos y experiencia" width="1100" height="1424" loading="lazy" decoding="async">
+    <img src="cv/cv-pagina-2.webp" alt="CV de Jairo Sánchez León, página 2: habilidades técnicas e idiomas" width="1100" height="1424" loading="lazy" decoding="async">
+  </div>
+</dialog>
+
+<style>
+.pie{background:#060d1d;padding:28px max(5vw,16px) 36px;color:#aab6cf;font-size:15px}
+.pie .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+.pie b{color:var(--crema);font:800 22px "Big Shoulders Display",Impact,sans-serif}
+</style>
+<footer class="pie"><div class="in"><b>Jairo Sánchez León</b><span>Ingeniería en Sistemas Computacionales, ITESI, Irapuato, Guanajuato</span><span>Programación web, con el docente Francisco Hunahpu Sahagún González</span><a href="#inicio">Volver al campamento base</a></div></footer>
+
+<script>
+{
+const NS = 'http://www.w3.org/2000/svg';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd = seed => { let s = seed % 2147483647 || 1; return () => (s = s * 16807 % 2147483647) / 2147483647; };
+
+// Cordillera por desplazamiento de punto medio
+const cresta = (W, base, amp, seed, depth = 7) => {
+  const r = rnd(seed); let pts = [[0, base - r() * amp], [W, base - r() * amp]], a = amp;
+  for (let d = 0; d < depth; d++) {
+    const n = [];
+    for (let i = 0; i < pts.length - 1; i++) { const [x1, y1] = pts[i], [x2, y2] = pts[i + 1]; n.push(pts[i], [(x1 + x2) / 2, (y1 + y2) / 2 + (r() - .5) * a]); }
+    n.push(pts[pts.length - 1]); pts = n; a *= .52;
+  }
+  return pts;
+};
+const relleno = (pts, H) => 'M0 ' + H + ' L' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L') + ' L' + pts[pts.length - 1][0] + ' ' + H + 'Z';
+const pino = (x, y, h, c) => `<path d="M${x} ${y - h} L${x - h * .28} ${y - h * .45} L${x - h * .14} ${y - h * .45} L${x - h * .36} ${y} L${x + h * .36} ${y} L${x + h * .14} ${y - h * .45} L${x + h * .28} ${y - h * .45}Z" fill="${c}"/>`;
+const pinos = (pts, cada, alto, c, seed) => { const r = rnd(seed); let o = ''; for (let i = 0; i < pts.length; i += cada) { const [x, y] = pts[i]; o += pino(x + r() * 8, y + 6, alto * (.7 + r() * .6), c); } return o; };
+
+// Crestas que separan las secciones
+document.querySelectorAll('.ridge').forEach(s => {
+  const p = cresta(1600, 95, 90, +s.dataset.seed, 6);
+  s.innerHTML = `<path d="${relleno(p, 151)}" fill="${s.dataset.fill}"/>` + pinos(p, 3, 34, s.dataset.fill, +s.dataset.seed + 3);
+});
+
+// Escena principal: volcán al amanecer
+const esc = document.getElementById('escena');
+const lejos = cresta(1600, 560, 220, 11), medio = cresta(1600, 690, 150, 5), cerca = cresta(1600, 780, 100, 9), bosque = cresta(1600, 845, 60, 17, 6), frente = cresta(1600, 905, 40, 31, 5);
+esc.innerHTML = `
+<defs>
+  <radialGradient id="sol" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4d6"/><stop offset=".25" stop-color="#ffd59a" stop-opacity=".9"/><stop offset="1" stop-color="#f6a46c" stop-opacity="0"/></radialGradient>
+  <linearGradient id="bruma" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7cf9c" stop-opacity="0"/><stop offset=".5" stop-color="#f3c9a4" stop-opacity=".55"/><stop offset="1" stop-color="#f7cf9c" stop-opacity="0"/></linearGradient>
+  <linearGradient id="ladera" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d7fb0"/><stop offset=".44" stop-color="#6c6799"/><stop offset=".56" stop-color="#4d4c7c"/><stop offset="1" stop-color="#3e3f6c"/></linearGradient>
+  <clipPath id="cono"><path d="M480 900 C640 640 780 380 840 232 L870 222 L904 234 C960 380 1110 640 1300 900Z"/></clipPath>
+</defs>
+<g data-p=".06"><circle cx="420" cy="560" r="230" fill="url(#sol)"/><circle cx="420" cy="560" r="62" fill="#fff1cf"/></g>
+<g data-p=".1"><path d="${relleno(lejos, 900)}" fill="#a98aa6" opacity=".85"/></g>
+<g data-p=".14">
+  <path d="M480 900 C640 640 780 380 840 232 L870 222 L904 234 C960 380 1110 640 1300 900Z" fill="url(#ladera)"/>
+  <g clip-path="url(#cono)">
+    <path d="M760 420 L840 232 L870 222 L904 234 L990 430 L958 410 L930 446 L900 404 L868 452 L840 410 L806 448 L782 412Z" fill="#f6efe2"/>
+    <path d="M870 222 L904 234 L990 430 L958 410 L930 446 L900 404 L880 420Z" fill="#c9c6dc"/>
+    <path d="M1000 900 C980 700 940 520 904 234 L1300 900Z" fill="#2c2d58" opacity=".35"/>
+  </g>
+</g>
+<g data-p=".2"><path d="${relleno(medio, 900)}" fill="#5b5a86"/></g>
+<rect x="0" y="640" width="1600" height="150" fill="url(#bruma)"/>
+<g data-p=".28"><path d="${relleno(cerca, 900)}" fill="#34405e"/>${pinos(cerca, 3, 30, '#34405e', 4)}</g>
+<g data-p=".36"><path d="${relleno(bosque, 900)}" fill="#1d3a33"/>${pinos(bosque, 2, 46, '#1d3a33', 8)}</g>
+<g data-p=".46"><path d="${relleno(frente, 901)}" fill="#12261f"/>${pinos(frente, 4, 86, '#12261f', 12)}</g>
+<g id="aves" fill="none" stroke="#2c2f52" stroke-width="3" stroke-linecap="round"><path d="M1140 300 q10 -8 20 0 q10 -8 20 0"/><path d="M1190 270 q8 -6 16 0 q8 -6 16 0"/><path d="M1100 330 q7 -5 14 0 q7 -5 14 0"/></g>`;
+
+// Paralaje al bajar y al mover el cursor
+const capas = [...esc.querySelectorAll('[data-p]')], aves = document.getElementById('aves');
+let mx = 0, sy = 0, pend = false;
+const pintar = () => {
+  pend = false;
+  capas.forEach((g, i) => { const k = +g.dataset.p, y = i === 0 ? -Math.min(sy, 900) * .45 : sy * k * .5; g.setAttribute('transform', `translate(${(-mx * k * 40).toFixed(1)} ${y.toFixed(1)})`); });
+  aves.setAttribute('transform', `translate(${(-sy * .4 - mx * 30).toFixed(1)} ${(-sy * .15).toFixed(1)})`);
+};
+const pedir = () => { if (!pend) { pend = true; requestAnimationFrame(pintar); } };
+if (!reduce) {
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; pedir(); }, { passive: true });
+}
+
+// Altímetro: de Irapuato a la cumbre del Citlaltépetl
+const alt = document.getElementById('alt'), barra = document.getElementById('altbar'), lugar = document.getElementById('lugar'), nav = document.getElementById('nav');
+const paradas = [[0, 'Irapuato, Gto.'], [.2, 'Bosque de pinos'], [.4, 'Prado alpino'], [.5, 'Lago glaciar'], [.62, 'Campamento nocturno'], [.72, 'Paso de los sellos'], [.88, 'Arista final'], [.985, 'Cumbre del Citlaltépetl']];
+const fmt = new Intl.NumberFormat('es-MX');
+const altura = () => {
+  sy = scrollY; const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, sy / max) : 0;
+  alt.textContent = fmt.format(Math.round(1724 + p * (5636 - 1724))) + ' m';
+  barra.style.height = (p * 100).toFixed(1) + '%';
+  lugar.textContent = paradas.filter(x => p >= x[0]).pop()[1];
+  nav.classList.toggle('solid', sy > 40);
+  if (!reduce) pedir();
+};
+addEventListener('scroll', altura, { passive: true }); addEventListener('resize', altura); altura();
+
+// Casas del pueblo con luces
+const casas = document.getElementById('casas'); { const r = rnd(5); let o = ''; for (let i = 0; i < 9; i++) { const x = 10 + i * 44 + r() * 8, w = 30 + r() * 10, h = 24 + r() * 20, y = 168 - h; o += `<path d="M${x} ${y} L${x + w / 2} ${y - 14} L${x + w} ${y} V168 H${x}Z" fill="${i % 2 ? '#31467a' : '#3b5288'}"/><rect x="${x + w * .3}" y="${y + 6}" width="8" height="8" fill="${r() > .3 ? '#ffd27a' : '#1b2a52'}"/>`; } o += '<g fill="#ffd27a"><circle cx="70" cy="40" r="1.6"/><circle cx="150" cy="24" r="1.2"/><circle cx="230" cy="52" r="1.4"/><circle cx="380" cy="70" r="1.2"/></g>'; casas.innerHTML = o; }
+
+// Sendero que une los campamentos
+const send = document.getElementById('sendero'), etapas = [...document.querySelectorAll('#etapas .etapa')];
+const dibSendero = () => {
+  const box = send.getBoundingClientRect(), W = box.width, H = box.height; if (!W || !H) return;
+  const pts = etapas.map((e, i) => { const r = e.getBoundingClientRect(); return [i % 2 ? W * .68 : W * .32, r.top - box.top + 38]; });
+  let d = `M${pts[0][0]} 0 L${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) { const [x1, y1] = pts[i - 1], [x2, y2] = pts[i], m = (y1 + y2) / 2; d += ` C${x1} ${m} ${x2} ${m} ${x2} ${y2}`; }
+  const t = W > 80 ? 26 : 20;
+  send.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  send.innerHTML = `<path d="${d}" fill="none" stroke="#7a3a17" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>` +
+    pts.map(([x, y], i) => `<g transform="translate(${x} ${y})"><path d="M${-t} ${t * .55} L0 ${-t * .7} L${t} ${t * .55}Z" fill="${i === pts.length - 1 ? '#e8743b' : '#12261f'}"/><path d="M0 ${-t * .7} L${t} ${t * .55} L${t * .3} ${t * .55}Z" fill="#000" opacity=".22"/><path d="M${-t * .22} ${t * .55} L0 ${t * .05} L${t * .22} ${t * .55}Z" fill="#dbe6d2"/></g>`).join('');
+};
+const roSend = new ResizeObserver(dibSendero); roSend.observe(send.parentElement);
+
+// Constelación de habilidades blandas
+const cons = document.getElementById('constelacion'), items = [...document.querySelectorAll('#estrellas li')];
+const pos = [[.12, .3], [.26, .14], [.4, .32], [.33, .55], [.52, .62], [.62, .4], [.78, .22], [.86, .48], [.7, .74], [.9, .84]];
+const enlaces = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 2], [5, 6], [6, 7], [7, 8], [8, 4], [8, 9]];
+let activa = 0;
+const dibCons = () => {
+  const W = cons.clientWidth, H = cons.clientHeight; if (!W) return;
+  const r = rnd(3); let fondo = '';
+  for (let i = 0; i < 90; i++) fondo += `<circle cx="${(r() * W).toFixed(1)}" cy="${(r() * H * .82).toFixed(1)}" r="${(r() * 1.3 + .3).toFixed(2)}" fill="#dfe8ff" opacity="${(r() * .6 + .2).toFixed(2)}" class="tw" style="animation-delay:-${(r() * 4).toFixed(2)}s"/>`;
+  const P = pos.map(([x, y]) => [x * W, y * H * .8 + 10]);
+  const sierra = cresta(1000, 92, 40, 77, 6).map(([x, y]) => [x * W / 1000, H - 100 + y]);
+  cons.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  cons.innerHTML = fondo +
+    enlaces.map(([a, b]) => `<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke="#bfe4ee" stroke-width="${a === activa || b === activa ? 2.2 : 1}" opacity="${a === activa || b === activa ? .9 : .35}"${a === activa || b === activa ? ' class="traza"' : ''}/>`).join('') +
+    P.map(([x, y], i) => `<g transform="translate(${x} ${y})">${i === activa ? '<circle r="18" fill="#bfe4ee" opacity=".18"/>' : ''}<path d="M0 -${i === activa ? 11 : 7} L2 -2 L${i === activa ? 11 : 7} 0 L2 2 L0 ${i === activa ? 11 : 7} L-2 2 L-${i === activa ? 11 : 7} 0 L-2 -2Z" fill="${i === activa ? '#fff6e8' : '#cfe0f5'}"/></g>`).join('') +
+    `<path d="${'M0 ' + H + ' L' + sierra.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L') + ' L' + W + ' ' + H + 'Z'}" fill="#0e1d3d"/>`;
+};
+const marcar = i => { activa = i; items.forEach((li, j) => li.classList.toggle('on', j === i)); dibCons(); };
+items.forEach((li, i) => { li.addEventListener('pointerenter', () => marcar(i)); li.addEventListener('focus', () => marcar(i)); });
+const roCons = new ResizeObserver(dibCons); roCons.observe(cons.parentElement); marcar(0);
+
+// Cumbre final con bandera
+const cima = document.getElementById('cima');
+{ const r = rnd(9); let est = ''; for (let i = 0; i < 70; i++) est += `<circle cx="${(r() * 1600).toFixed(0)}" cy="${(r() * 200).toFixed(0)}" r="${(r() * 1.6 + .4).toFixed(1)}" fill="#e8efff" opacity="${(r() * .6 + .3).toFixed(2)}"/>`;
+  const atras = cresta(1600, 300, 120, 51);
+  cima.innerHTML = est + `<path d="${relleno(atras, 361)}" fill="#14244a"/>` +
+    `<path d="M560 361 L760 150 L800 92 L842 140 L1060 361Z" fill="#26386a"/><path d="M800 92 L842 140 L1060 361 L860 361Z" fill="#1a2a55"/>` +
+    `<path d="M748 162 L800 92 L842 140 L822 156 L806 138 L788 160 L770 146Z" fill="#e8efff"/>` +
+    `<path d="M800 92 V22" stroke="#f6efe2" stroke-width="4"/><path class="bandera" d="M802 24 L852 36 L802 50Z" fill="#e8743b"/>` +
+    `<path d="M0 361 L0 330 Q400 300 800 340 T1600 320 L1600 361Z" fill="#060d1d"/>`; }
+}
+</script>
+<style>
+/* Capa de animaciones interactivas */
+.toca{font-weight:700;color:#ffe2b8}
+.pista{margin:0 0 4px;font-size:14px;font-weight:600;color:var(--hielo);display:flex;gap:8px;align-items:center}
+.pista::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brasa);flex:none;animation:latido 1.8s infinite}
+@keyframes latido{50%{box-shadow:0 0 0 6px rgba(232,116,59,0)}0%{box-shadow:0 0 0 0 rgba(232,116,59,.6)}}
+.fugaz{animation:fugaz 1.1s ease-out forwards}
+@keyframes fugaz{from{opacity:1;stroke-dashoffset:0}to{opacity:0;stroke-dashoffset:-420}}
+.huella{position:fixed;z-index:30;pointer-events:none;width:14px;height:22px;margin:-11px 0 0 -7px;animation:huella 1.6s ease-out forwards}
+@keyframes huella{0%{opacity:.75}100%{opacity:0}}
+.hito{position:fixed;z-index:25;left:50%;bottom:22px;translate:-50% 220%;opacity:0;padding:10px 18px;border-radius:999px;background:var(--crema);color:var(--tinta);font-weight:700;font-size:15px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);transition:translate .5s cubic-bezier(.3,1.4,.5,1),opacity .3s;white-space:nowrap;pointer-events:none}
+.hito.on{translate:-50% 0;opacity:1}
+@media (max-width:900px){.hito{bottom:78px;max-width:calc(100vw - 32px);white-space:normal;text-align:center}}
+.nav nav a.aqui{background:rgba(246,239,226,.2)}
+.rv{opacity:0;translate:0 26px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.9,.3,1);transition-delay:calc(var(--n,0)*70ms)}
+.rv.vis{opacity:1;translate:0 0}
+.exp{transition:transform .25s ease,box-shadow .3s}
+.exp:hover{box-shadow:0 30px 50px -24px rgba(0,0,0,.6)}
+.exp .pic svg{transition:transform .25s ease}
+.estrato{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.exp:hover .estrato:nth-of-type(odd),.exp:focus-within .estrato:nth-of-type(odd){transform:translateY(-10px)}
+.exp:hover .estrato:nth-of-type(even),.exp:focus-within .estrato:nth-of-type(even){transform:translateY(8px)}
+.etiquetas{transition:opacity .3s}
+.alerta{fill:none;stroke:#ffd27a;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:alerta 1.4s ease-out forwards}
+@keyframes alerta{from{opacity:1;transform:scale(.1)}to{opacity:0;transform:scale(3.4)}}
+.letra{display:inline-block;white-space:pre}
+.letra.cae{animation:cae 1.9s cubic-bezier(.3,.6,.4,1) both}
+@keyframes cae{0%{transform:none}28%{transform:translate(var(--x),var(--y)) rotate(var(--r))}36%{transform:translate(var(--x),calc(var(--y) - 14px)) rotate(var(--r))}44%,62%{transform:translate(var(--x),var(--y)) rotate(var(--r))}100%{transform:none}}
+#fracasar h2{cursor:default}
+.tw{animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.traza{stroke-dasharray:300;animation:traza .8s ease-out}
+@keyframes traza{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+.bandera{transform-box:fill-box;transform-origin:left center;animation:ondea 1.4s ease-in-out infinite}
+@keyframes ondea{50%{transform:scaleX(.82) skewY(6deg)}}
+#nieve{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.btn{will-change:transform}
+.hero h1 .letra{transition:transform .35s cubic-bezier(.3,1.6,.5,1),color .3s}
+.hero h1 .letra:hover{transform:translateY(-12px) rotate(-4deg);color:#ffd9a8}
+</style>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const nuevo = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+
+/* Letras separadas (para el nombre y para "Adicto a fracasar"), sin perder la lectura accesible */
+const partir = el => { const t = el.textContent; el.setAttribute('aria-label', t); el.innerHTML = ''; t.split(/(\s+)/).forEach(w => { if (/^\s+$/.test(w)) { el.append(w); return; } const pal = document.createElement('span'); pal.style.whiteSpace = 'nowrap'; pal.setAttribute('aria-hidden', 'true'); [...w].forEach(c => { const s = document.createElement('span'); s.className = 'letra'; s.textContent = c; pal.append(s); }); el.append(pal); }); };
+if (!reduce) { partir($('.hero h1')); partir($('#fracasar h2')); }
+
+/* 1. Estrellas fugaces: al tocar el cielo y de vez en cuando */
+const esc = $('#escena');
+const fugaz = (x, y) => {
+  const l = 160 + Math.random() * 140, a = .35 + Math.random() * .3;
+  const p = nuevo('line', { x1: x, y1: y, x2: x - Math.cos(a) * l, y2: y - Math.sin(a) * l, stroke: '#fff6dd', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-dasharray': '120 420', class: 'fugaz' });
+  esc.append(p); p.addEventListener('animationend', () => p.remove());
+};
+if (esc && !reduce) {
+  $('#inicio').addEventListener('click', e => {
+    if (e.target.closest('a,button')) return;
+    const r = esc.getBoundingClientRect(), m = esc.getScreenCTM(); if (!m) return;
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    for (let i = 0; i < 3; i++) setTimeout(() => fugaz(pt.x + i * 30, pt.y + i * 18), i * 140);
+  });
+  setInterval(() => { if (document.hidden || scrollY > innerHeight) return; fugaz(900 + Math.random() * 700, 60 + Math.random() * 200); }, 5200);
+}
+
+/* 2. Huellas de bota que siguen al cursor */
+if (fino && !reduce) {
+  const claro = new Set(['ruta']);
+  let ux = 0, uy = 0, lado = 1, vivas = 0;
+  addEventListener('pointermove', e => {
+    const dx = e.clientX - ux, dy = e.clientY - uy; if (Math.hypot(dx, dy) < 46 || vivas > 26) return;
+    const sec = document.elementFromPoint(e.clientX, e.clientY)?.closest('section,footer');
+    if (!sec || sec.id === 'inicio' || e.target.closest('a,button,li[tabindex],.exp')) { ux = e.clientX; uy = e.clientY; return; }
+    const ang = Math.atan2(dy, dx) * 180 / Math.PI + 90; lado = -lado;
+    const nx = -dy / Math.hypot(dx, dy) * 7 * lado, ny = dx / Math.hypot(dx, dy) * 7 * lado;
+    const h = document.createElement('div'); h.className = 'huella'; h.setAttribute('aria-hidden', 'true');
+    const c = claro.has(sec.id) ? 'rgba(18,38,31,.35)' : 'rgba(246,239,226,.3)';
+    h.innerHTML = `<svg viewBox="0 0 14 22" width="14" height="22"><ellipse cx="7" cy="6" rx="5.5" ry="6" fill="${c}"/><ellipse cx="7" cy="17" rx="4" ry="4.5" fill="${c}"/></svg>`;
+    h.style.left = (e.clientX + nx) + 'px'; h.style.top = (e.clientY + ny) + 'px'; h.style.transform = `rotate(${ang}deg)`;
+    document.body.append(h); vivas++; h.addEventListener('animationend', () => { h.remove(); vivas--; });
+    ux = e.clientX; uy = e.clientY;
+  }, { passive: true });
+}
+
+/* 3. Aviso de nuevo campamento y sección activa en el menú */
+const hito = $('#hito'), lugar = $('#lugar'); let ultimo = lugar.textContent, tHito = 0;
+const secciones = $$('.nav nav a').map(a => [a, document.getElementById(a.hash.slice(1))]);
+addEventListener('scroll', () => {
+  const l = lugar.textContent;
+  if (l !== ultimo) { ultimo = l; hito.textContent = 'Nuevo campamento: ' + l + ', ' + $('#alt').textContent; hito.classList.add('on'); clearTimeout(tHito); tHito = setTimeout(() => hito.classList.remove('on'), 2200); }
+  let act = null; secciones.forEach(([a, s]) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) act = a; });
+  secciones.forEach(([a]) => a.classList.toggle('aqui', a === act));
+}, { passive: true });
+
+/* 4. Aparición suave al subir (el contenido es visible aunque no haya JavaScript) */
+if (!reduce) {
+  const grupos = ['.picos li', '.rasgos li', '.equipaje li', '.etapa', '.exp', '.otras li', '.gear li', '.estrellas li', '.retos li', '.fuerzas div', '.areas li'];
+  const vistos = new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); o.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+  grupos.forEach(g => $$(g).forEach((el, i) => { if (el.getBoundingClientRect().top > innerHeight) { el.style.setProperty('--n', i % 6); el.classList.add('rv'); vistos.observe(el); } }));
+}
+
+/* 5. El excursionista recorre la ruta y enciende cada campamento */
+const send = $('#sendero');
+if (send) {
+  const capa = nuevo('svg', { 'aria-hidden': 'true' }); capa.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none';
+  send.parentElement.append(capa);
+  const traz = nuevo('path', { fill: 'none', stroke: '#e8743b', 'stroke-width': 4, 'stroke-linecap': 'round' });
+  const yo = nuevo('g', {});
+  yo.innerHTML = '<circle r="15" fill="#e8743b" opacity=".25"/><circle cy="-11" r="4.5" fill="#12261f"/><path d="M0 -6 L0 6 M0 6 L-5 15 M0 6 L5 15 M0 -2 L-6 4 M0 -2 L7 3" stroke="#12261f" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M-1 -6 h-7 v10 h7z" fill="#7a3a17"/><path d="M7 3 L10 15" stroke="#7a3a17" stroke-width="2"/>';
+  capa.append(traz, yo);
+  const etapas = $$('#etapas .etapa');
+  const mover = () => {
+    const base = send.querySelector('path'); if (!base) return;
+    capa.setAttribute('viewBox', send.getAttribute('viewBox') || '0 0 100 100');
+    traz.setAttribute('d', base.getAttribute('d'));
+    const r = send.getBoundingClientRect(), len = base.getTotalLength();
+    const p = reduce ? 1 : Math.max(0, Math.min(1, (innerHeight * .62 - r.top) / r.height));
+    traz.style.strokeDasharray = len; traz.style.strokeDashoffset = len * (1 - p);
+    const pt = base.getPointAtLength(len * p); yo.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
+    const tiendas = [...send.querySelectorAll('g')];
+    tiendas.forEach((g, i) => { const ty = +(/translate\([^ ]+ ([^)]+)\)/.exec(g.getAttribute('transform')) || [0, 1e9])[1]; const lit = ty <= pt.y + 2; g.querySelector('path').setAttribute('fill', lit ? '#e8743b' : '#12261f'); if (etapas[i]) etapas[i].classList.toggle('llegue', lit); });
+  };
+  addEventListener('scroll', () => requestAnimationFrame(mover), { passive: true });
+  const roYo = new ResizeObserver(() => requestAnimationFrame(mover)); roYo.observe(send.parentElement);
+}
+
+/* 6. Expediciones: tarjetas con relieve, alerta vecinal, tanque y capas de datos */
+if (fino && !reduce) $$('.exp').forEach(c => {
+  const pic = c.querySelector('.pic svg');
+  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`; pic.style.transform = `translate(${-x * 10}px,${-y * 6}px) scale(1.05)`; });
+  c.addEventListener('pointerleave', () => { c.style.transform = ''; pic.style.transform = ''; });
+});
+const pueblo = $('#casas')?.closest('svg');
+if (pueblo) {
+  const ventanas = () => [...pueblo.querySelectorAll('#casas rect')];
+  pueblo.style.cursor = 'pointer';
+  pueblo.addEventListener('click', e => {
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(pueblo.getScreenCTM().inverse());
+    for (let i = 0; i < 3; i++) { const c = nuevo('circle', { cx: pt.x, cy: pt.y, r: 14, class: 'alerta' }); c.style.animationDelay = i * .25 + 's'; pueblo.append(c); c.addEventListener('animationend', () => c.remove()); }
+    ventanas().forEach((w, i) => setTimeout(() => w.setAttribute('fill', '#ffd27a'), 60 * i));
+  });
+  if (!reduce) setInterval(() => { if (document.hidden) return; const v = ventanas(); const w = v[Math.random() * v.length | 0]; if (w) w.setAttribute('fill', w.getAttribute('fill') === '#ffd27a' ? '#1b2a52' : '#ffd27a'); }, 900);
+}
+const tanque = $('#aguaTq')?.closest('svg'), agua = $('#aguaTq'), nivel = $('#nivel');
+if (tanque) {
+  let meta = .58, actual = .58, manual = false, t0 = performance.now();
+  const ponerNivel = v => { agua.setAttribute('transform', `translate(0 ${(160 - v * 116 - 100).toFixed(1)})`); nivel.textContent = 'Nivel ' + Math.round(v * 100) + '%'; nivel.setAttribute('fill', v < .2 ? '#a3261b' : '#0b2f38'); };
+  const desdePuntero = e => { const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(tanque.getScreenCTM().inverse()); meta = Math.max(.04, Math.min(1, (160 - pt.y) / 116)); manual = true; };
+  tanque.addEventListener('pointermove', desdePuntero); tanque.addEventListener('pointerdown', desdePuntero);
+  tanque.addEventListener('pointerleave', () => { manual = false; t0 = performance.now(); });
+  tanque.style.touchAction = 'pan-y';
+  const ciclo = t => { if (!manual && !reduce) meta = .55 + Math.sin((t - t0) / 2600) * .3; actual += (meta - actual) * .08; ponerNivel(actual); requestAnimationFrame(ciclo); };
+  reduce ? ponerNivel(.58) : requestAnimationFrame(ciclo);
+}
+
+/* 7. "Adicto a fracasar": las letras se caen y vuelven a levantarse */
+const titulo = $('#fracasar h2');
+if (titulo && !reduce) {
+  const caer = () => titulo.querySelectorAll('.letra').forEach(l => {
+    if (l.classList.contains('cae')) return;
+    l.style.setProperty('--x', (Math.random() * 40 - 20).toFixed(0) + 'px'); l.style.setProperty('--y', (30 + Math.random() * 45).toFixed(0) + 'px'); l.style.setProperty('--r', (Math.random() * 120 - 60).toFixed(0) + 'deg');
+    l.style.animationDelay = (Math.random() * .25).toFixed(2) + 's'; l.classList.add('cae');
+    l.addEventListener('animationend', () => l.classList.remove('cae'), { once: true });
+  });
+  titulo.addEventListener('pointerenter', caer); titulo.addEventListener('click', caer);
+}
+
+/* 8. Botones magnéticos */
+if (fino && !reduce) $$('.btn').forEach(b => {
+  b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+  b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+});
+
+/* 9. Nieve en la cumbre, empujada por el viento del cursor */
+const cv = $('#nieve');
+if (cv && !reduce) {
+  const ctx = cv.getContext('2d'), sec = $('#cumbre'); let W = 0, H = 0, copos = [], viento = 0, vis = false, raf = 0;
+  const medir = () => { const d = Math.min(2, devicePixelRatio || 1); W = sec.clientWidth; H = sec.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); const n = Math.round(Math.min(160, W * H / 9000)); while (copos.length < n) copos.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.2 + .6, v: Math.random() * .6 + .35, f: Math.random() * 6.28 }); copos.length = n; };
+  sec.addEventListener('pointermove', e => { const r = sec.getBoundingClientRect(); viento = ((e.clientX - r.left) / r.width - .5) * 3; });
+  sec.addEventListener('pointerleave', () => { viento = 0; });
+  const paso = () => {
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#eef3ff';
+    copos.forEach(c => { c.f += .02; c.y += c.v; c.x += Math.sin(c.f) * .4 + viento * c.r * .3; if (c.y > H) { c.y = -4; c.x = Math.random() * W; } if (c.x > W + 4) c.x = -4; if (c.x < -4) c.x = W + 4; ctx.globalAlpha = .35 + c.r / 5; ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, 6.283); ctx.fill(); });
+    raf = vis ? requestAnimationFrame(paso) : 0;
+  };
+  new ResizeObserver(medir).observe(sec);
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(paso); }).observe(sec);
+}
+}
+</script>
+<style>
+/* Segunda capa de animaciones */
+.nube{animation:deriva linear infinite}
+@keyframes deriva{from{transform:translateX(-500px)}to{transform:translateX(2100px)}}
+#luciernagas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.trazo-cresta{display:block;width:min(220px,60%);height:18px;margin-top:10px;overflow:visible}
+.trazo-cresta path{fill:none;stroke:var(--brasa);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.4s cubic-bezier(.3,.7,.2,1)}
+.trazo-cresta.vis path{stroke-dashoffset:0}
+.brujula{width:58px;height:58px;order:-1}
+.brujula .aguja{transition:transform .25s ease-out;transform-origin:29px 29px}
+@media (max-width:900px){.brujula{display:none}}
+.picado{position:fixed;top:-40px;z-index:60;width:34px;height:26px;pointer-events:none;animation:picado linear forwards}
+@keyframes picado{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
+</style>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const sem = seed => { let s = seed; return () => (s = s * 16807 % 2147483647) / 2147483647; };
+
+/* 1. Sellos del pasaporte */
+const sellos = $$('.sello'), pas = $('#pasaporte');
+sellos.forEach(b => { // desgaste de tinta, para que parezca sello real
+  const r = sem(b.dataset.titulo.length * 97 + 13); let o = '';
+  for (let i = 0; i < 46; i++) o += `<circle cx="${(10 + r() * 180).toFixed(1)}" cy="${(10 + r() * 180).toFixed(1)}" r="${(r() * 2.6 + .6).toFixed(1)}" fill="#f4f8f8"/>`;
+  b.querySelector('.desgaste').innerHTML = o;
+});
+if (!reduce && pas) {
+  const io = new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect();
+    sellos.forEach((b, i) => { b.style.setProperty('--retraso', (i * .28) + 's'); b.classList.add('estampa'); setTimeout(() => { pas.classList.remove('golpe'); void pas.offsetWidth; pas.classList.add('golpe'); }, i * 280 + 360); });
+  }, { threshold: .35 });
+  io.observe(pas);
+}
+// Cifras que cuentan
+const cuentas = $$('[data-cuenta]');
+if (!reduce) { const io2 = new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.unobserve(e.target); const n = +e.target.dataset.cuenta, t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 1300); e.target.textContent = Math.round(n * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }), { threshold: .6 }); cuentas.forEach(c => io2.observe(c)); }
+// Vista previa al pasar el cursor
+const vista = document.createElement('div'); vista.className = 'vista'; vista.setAttribute('aria-hidden', 'true'); vista.innerHTML = '<img alt=""><span>Toca para verlo en grande</span>'; document.body.append(vista);
+let tv = 0;
+const colocar = b => { const r = b.getBoundingClientRect(), w = Math.min(440, innerWidth * .4), h = w * .773 + 34, m = 14; const der = innerWidth - r.right - m > w; vista.style.left = (der ? r.right + m : Math.max(m, r.left - w - m)) + 'px'; vista.style.top = Math.min(Math.max(m, r.top + r.height / 2 - h / 2), innerHeight - h - m) + 'px'; vista.style.transformOrigin = der ? 'left center' : 'right center'; };
+if (fino) sellos.forEach(b => {
+  b.addEventListener('pointerenter', () => { clearTimeout(tv); tv = setTimeout(() => { vista.querySelector('img').src = b.dataset.img; colocar(b); vista.classList.add('on'); }, 110); });
+  b.addEventListener('pointerleave', () => { clearTimeout(tv); vista.classList.remove('on'); });
+});
+addEventListener('scroll', () => vista.classList.remove('on'), { passive: true });
+// Visor en grande
+const visor = $('#visor');
+sellos.forEach(b => b.addEventListener('click', () => {
+  vista.classList.remove('on');
+  $('#vt').textContent = b.dataset.titulo; $('#vm').textContent = b.dataset.meta;
+  const img = $('#vimg'); img.src = b.dataset.img; img.alt = 'Certificado del curso ' + b.dataset.titulo;
+  $('#vver').href = b.dataset.ver; $('#vpdf').href = b.dataset.pdf;
+  visor.showModal();
+}));
+$('#vcerrar').addEventListener('click', () => visor.close());
+visor.addEventListener('click', e => { if (e.target === visor) visor.close(); });
+
+/* 2. Nubes que cruzan el cielo de la portada */
+const esc = $('#escena');
+if (esc && !reduce) {
+  const g = document.createElementNS(NS, 'g'); const r = sem(41); let o = '';
+  for (let i = 0; i < 5; i++) { const y = 90 + r() * 260, s = .6 + r() * .9, d = 70 + r() * 60; o += `<g class="nube" style="animation-duration:${d.toFixed(0)}s;animation-delay:-${(r() * d).toFixed(0)}s"><g transform="translate(0 ${y.toFixed(0)}) scale(${s.toFixed(2)})" fill="#f7dcc8" opacity="${(.28 + r() * .25).toFixed(2)}"><ellipse cx="0" cy="0" rx="90" ry="20"/><ellipse cx="-30" cy="-14" rx="44" ry="24"/><ellipse cx="26" cy="-18" rx="52" ry="28"/></g></g>`; }
+  g.innerHTML = o; const lejos = esc.querySelectorAll('[data-p]')[1]; esc.insertBefore(g, lejos);
+}
+
+/* 3. Luciérnagas en el bosque de la bitácora: huyen del cursor */
+const bit = $('#bitacora');
+if (bit && !reduce) {
+  const cv = document.createElement('canvas'); cv.id = 'luciernagas'; cv.setAttribute('aria-hidden', 'true'); bit.prepend(cv);
+  const ctx = cv.getContext('2d'); let W = 0, H = 0, vis = false, raf = 0; const ms = { x: -999, y: -999 }; const L = [];
+  const medir = () => { const d = Math.min(2, devicePixelRatio || 1); W = bit.clientWidth; H = bit.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); while (L.length < 34) L.push({ x: Math.random() * W, y: Math.random() * H, a: Math.random() * 6.28, v: .3 + Math.random() * .5, f: Math.random() * 6.28 }); };
+  bit.addEventListener('pointermove', e => { const r = bit.getBoundingClientRect(); ms.x = e.clientX - r.left; ms.y = e.clientY - r.top; });
+  bit.addEventListener('pointerleave', () => { ms.x = ms.y = -999; });
+  const paso = () => {
+    ctx.clearRect(0, 0, W, H);
+    L.forEach(l => {
+      l.a += (Math.random() - .5) * .3; l.f += .05;
+      const dx = l.x - ms.x, dy = l.y - ms.y, d = Math.hypot(dx, dy);
+      if (d < 120) { l.x += dx / d * 3; l.y += dy / d * 3; }
+      l.x += Math.cos(l.a) * l.v; l.y += Math.sin(l.a) * l.v;
+      if (l.x < 0) l.x = W; if (l.x > W) l.x = 0; if (l.y < 0) l.y = H; if (l.y > H) l.y = 0;
+      const b = .35 + Math.sin(l.f) * .35 + .3, g = ctx.createRadialGradient(l.x, l.y, 0, l.x, l.y, 12);
+      g.addColorStop(0, `rgba(255,224,130,${b})`); g.addColorStop(1, 'rgba(255,224,130,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(l.x, l.y, 12, 0, 6.283); ctx.fill();
+    });
+    raf = vis ? requestAnimationFrame(paso) : 0;
+  };
+  new ResizeObserver(medir).observe(bit);
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(paso); }).observe(bit);
+}
+
+/* 4. Una cresta de montaña se dibuja bajo cada título */
+{
+  const io3 = new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); o.unobserve(e.target); } }), { threshold: .8 });
+  $$('.band h2').forEach((h, i) => {
+    const r = sem(i * 31 + 7); let d = 'M0 14', x = 0; while (x < 200) { x += 14 + r() * 22; d += ` L${Math.min(200, x).toFixed(0)} ${(2 + r() * 12).toFixed(0)}`; }
+    const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'trazo-cresta'); s.setAttribute('viewBox', '0 0 200 18'); s.setAttribute('preserveAspectRatio', 'none'); s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = `<path d="${d}"/>`; h.after(s); reduce ? s.classList.add('vis') : io3.observe(s);
+  });
+}
+
+/* 5. Brújula del altímetro que apunta hacia el cursor */
+const alti = $('.alti');
+if (alti && fino) {
+  const b = document.createElementNS(NS, 'svg'); b.setAttribute('class', 'brujula'); b.setAttribute('viewBox', '0 0 58 58');
+  b.innerHTML = '<circle cx="29" cy="29" r="26" fill="rgba(10,22,48,.55)" stroke="#f6efe2" stroke-width="2"/><g fill="#f6efe2" font-family="Figtree,sans-serif" font-size="8" font-weight="700" text-anchor="middle"><text x="29" y="12">N</text><text x="29" y="52">S</text><text x="49" y="32">E</text><text x="9" y="32">O</text></g><g class="aguja"><path d="M29 13 L33 29 L25 29Z" fill="#e8743b"/><path d="M29 45 L33 29 L25 29Z" fill="#bfe4ee"/><circle cx="29" cy="29" r="2.4" fill="#f6efe2"/></g>';
+  alti.prepend(b); const ag = b.querySelector('.aguja'); let ang = 0;
+  addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); const a = Math.atan2(e.clientY - (r.top + 29), e.clientX - (r.left + 29)) * 180 / Math.PI + 90; let d = a - ang; d = ((d + 540) % 360) - 180; ang += d; ag.style.transform = `rotate(${ang}deg)`; }, { passive: true });
+}
+
+/* 6. Papel picado al llegar a la cumbre */
+let festejo = false;
+const papel = () => {
+  const cols = ['#e8743b', '#d99a2b', '#2e7d4f', '#c2362b', '#6b4fa0', '#1f7a8c'];
+  for (let i = 0; i < 46; i++) {
+    const p = document.createElement('div'); p.className = 'picado'; p.setAttribute('aria-hidden', 'true');
+    const c = cols[i % cols.length];
+    p.innerHTML = `<svg viewBox="0 0 34 26" width="34" height="26"><path d="M0 0H34V20L30 26L26 20L22 26L17 20L12 26L8 20L4 26L0 20Z" fill="${c}"/><circle cx="10" cy="9" r="3" fill="#0a1630" opacity=".35"/><circle cx="24" cy="9" r="3" fill="#0a1630" opacity=".35"/><path d="M14 14h6" stroke="#0a1630" stroke-opacity=".35" stroke-width="2"/></svg>`;
+    p.style.left = (Math.random() * 100) + 'vw'; p.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px'); p.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+    p.style.animationDuration = (2.6 + Math.random() * 2.2) + 's'; p.style.animationDelay = (Math.random() * .8) + 's';
+    document.body.append(p); p.addEventListener('animationend', () => p.remove());
+  }
+  const h = $('#hito'); if (h) { setTimeout(() => { h.textContent = '¡Cumbre alcanzada! 5,636 m sobre el nivel del mar'; h.classList.add('on'); setTimeout(() => h.classList.remove('on'), 3200); }, 300); }
+};
+addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  if (!festejo && max > 0 && scrollY / max > .985) { festejo = true; if (!reduce) papel(); }
+}, { passive: true });
+$('#cima')?.addEventListener('click', () => { if (!reduce) papel(); });
+}
+</script>
+<script>
+{
+/* CV: visor con páginas, zoom y descarga; el mapa se despliega al verlo */
+const visor = document.getElementById('visorcv'), hojas = document.getElementById('vchojas'), pag = document.getElementById('vcpag'), mapa = document.getElementById('mapa');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let zoom = 1;
+const ponerZoom = z => { zoom = Math.max(.6, Math.min(2, z)); hojas.style.setProperty('--zoom', zoom); };
+document.querySelectorAll('[data-abrir-cv]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); ponerZoom(1); visor.showModal(); hojas.scrollTop = 0; }));
+document.getElementById('vccerrar').addEventListener('click', () => visor.close());
+document.getElementById('vcmas').addEventListener('click', () => ponerZoom(zoom + .2));
+document.getElementById('vcmenos').addEventListener('click', () => ponerZoom(zoom - .2));
+visor.addEventListener('click', e => { if (e.target === visor) visor.close(); });
+hojas.addEventListener('scroll', () => { const imgs = [...hojas.querySelectorAll('img')], mitad = hojas.scrollTop + hojas.clientHeight / 2; let n = 1; imgs.forEach((im, i) => { if (im.offsetTop <= mitad) n = i + 1; }); pag.textContent = 'Página ' + n + ' de ' + imgs.length; }, { passive: true });
+if (mapa && !reduce) {
+  mapa.classList.add('plegado');
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(() => mapa.classList.remove('plegado'), 150); } }, { threshold: .35 }).observe(mapa);
+}
+}
+</script>
+<script>
+{
+/* Descarga del CV: en Hostinger funciona el enlace normal; dentro del visor de Claude se usa su función de descargas */
+const enlaces = [...document.querySelectorAll('a[href="cv/CV-Jairo-Sanchez-Leon.pdf"]')];
+let dl = null;
+if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then(n => { dl = n; }).catch(() => {});
+enlaces.forEach(a => a.addEventListener('click', async e => {
+  if (!dl) return; // fuera de Claude: descarga normal
+  e.preventDefault();
+  try {
+    const r = await fetch(a.getAttribute('href')); const blob = await r.blob();
+    await dl.save({ filename: 'CV-Jairo-Sanchez-Leon.pdf', data: blob });
+  } catch (x) { if (x && x.code === 'unavailable') window.open(a.href, '_blank'); }
+}));
+}
+</script>
+</body>
+</html>
